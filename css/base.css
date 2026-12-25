@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Linux For All — Mobile-First Design System
+   Dark obsidian editorial default + crisp light paper mode
+   ========================================================================== */
+
+:root {
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing & Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --header-h: 62px;
+  --bottom-nav-h: 64px;
+  --container-max: 1220px;
+
+  /* Dark theme palette (default) */
+  --bg: #0c1017;
+  --bg-subtle: #111722;
+  --surface: #151c27;
+  --surface-elevated: #1b2433;
+  --surface-hover: #202a3b;
+  --terminal-bg: #090d13;
+  --terminal-chrome: #131922;
+
+  --border: rgba(230, 237, 247, 0.09);
+  --border-strong: rgba(230, 237, 247, 0.16);
+
+  --text: #eef2f7;
+  --text-secondary: #9aa7b8;
+  --text-muted: #6f7e91;
+
+  /* Accent & Level Colors */
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --accent-soft: rgba(56, 189, 248, 0.13);
+
+  --beginner: #34d399;
+  --beginner-soft: rgba(52, 211, 153, 0.13);
+  --beginner-border: rgba(52, 211, 153, 0.3);
+
+  --intermediate: #fbbf24;
+  --intermediate-soft: rgba(251, 191, 36, 0.13);
+  --intermediate-border: rgba(251, 191, 36, 0.3);
+
+  --advanced: #a78bfa;
+  --advanced-soft: rgba(167, 139, 250, 0.14);
+  --advanced-border: rgba(167, 139, 250, 0.32);
+
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+
+  /* Syntax colors inside terminals */
+  --syn-prompt: #34d399;
+  --syn-path: #38bdf8;
+  --syn-cmd: #f8fafc;
+  --syn-flag: #fbbf24;
+  --syn-str: #a78bfa;
+  --syn-out: #9aa7b8;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.52);
+
+  /* Backdrop */
+  --header-bg: rgba(12, 16, 23, 0.84);
+  --overlay-bg: rgba(5, 8, 13, 0.72);
+}
+
+[data-theme="light"] {
+  --bg: #f6f8fb;
+  --bg-subtle: #eef2f7;
+  --surface: #ffffff;
+  --surface-elevated: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --terminal-bg: #111827;
+  --terminal-chrome: #1f2937;
+
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
+
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-soft: rgba(2, 132, 199, 0.1);
+
+  --beginner: #047857;
+  --beginner-soft: rgba(5, 150, 105, 0.11);
+  --beginner-border: rgba(5, 150, 105, 0.28);
+
+  --intermediate: #b45309;
+  --intermediate-soft: rgba(217, 119, 6, 0.11);
+  --intermediate-border: rgba(217, 119, 6, 0.28);
+
+  --advanced: #6d28d9;
+  --advanced-soft: rgba(109, 40, 217, 0.1);
+  --advanced-border: rgba(109, 40, 217, 0.26);
+
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.1);
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.16);
+
+  --header-bg: rgba(246, 248, 251, 0.88);
+  --overlay-bg: rgba(15, 23, 42, 0.48);
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.32) transparent;
+}
+
+/* Sleek custom scrollbars matching dark & light themes */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.48);
+}
+
+.term-body,
+.sandbox-output,
+.example-term pre {
+  scrollbar-color: rgba(148, 163, 184, 0.35) rgba(255, 255, 255, 0.03);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 16px);
+}
+
+/* Subtle ambient glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(600px 380px at 12% -6%, rgba(56, 189, 248, 0.11), transparent 70%),
+    radial-gradient(540px 360px at 90% 4%, rgba(167, 139, 250, 0.09), transparent 70%);
+}
+
+[data-theme="light"] body::before {
+  background:
+    radial-gradient(640px 420px at 12% -8%, rgba(2, 132, 199, 0.08), transparent 70%),
+    radial-gradient(560px 380px at 90% 2%, rgba(109, 40, 217, 0.06), transparent 70%);
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+code, pre, kbd {
+  font-family: var(--font-mono);
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: #081018;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.mono-inline {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}

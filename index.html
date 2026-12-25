@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Learn the Linux shell from Beginner to Advanced with complete command references, flags, real examples, exit codes, guided learning paths, quizzes, and an interactive practice terminal." />
+  <meta name="theme-color" content="#0d1117" id="theme-color-meta" />
+  <title>Linux For All — Learn the Linux Shell</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/features.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Top Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <button class="brand" id="brand-btn" type="button" aria-label="Linux For All home">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span class="brand-text">
+          <strong>Linux For All</strong>
+          <small>Shell Mastery</small>
+        </span>
+      </button>
+
+      <!-- Desktop Primary Nav -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button class="nav-tab active" data-view="explore" type="button">Commands</button>
+        <button class="nav-tab" data-view="paths" type="button">Paths</button>
+        <button class="nav-tab" data-view="apps" type="button">Apps</button>
+        <button class="nav-tab" data-view="practice" type="button">Lab</button>
+        <button class="nav-tab" data-view="saved" type="button">
+          Saved
+          <span class="nav-count" id="saved-count-desktop" hidden>0</span>
+        </button>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button class="search-trigger" id="search-trigger" type="button" aria-label="Search commands (Ctrl+K)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-label">Search commands…</span>
+          <kbd class="kbd-hint">/</kbd>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme" title="Toggle light/dark theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Search Sheet -->
+  <div class="search-overlay" id="search-overlay" hidden aria-hidden="true">
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Quick command search">
+      <div class="search-dialog-head">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          type="search"
+          id="global-search-input"
+          placeholder="Search commands or flags…"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+        />
+        <button class="text-btn" id="search-close" type="button">Esc</button>
+      </div>
+      <div class="search-dialog-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <main id="main-content" class="main-shell">
+
+    <!-- ==================== VIEW: EXPLORE ==================== -->
+    <section class="view active" id="view-explore" data-view-panel="explore" aria-label="Linux commands explorer">
+      <!-- Hero Section -->
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            72 essential commands · 432 examples · Interactive terminal
+          </div>
+          <h1>Master the Linux shell, <span class="gradient-text">one command at a time.</span></h1>
+          <p class="hero-subtitle">
+            Complete syntax, flags, real-world output, exit codes, and pitfalls — organized cleanly from Beginner to Advanced, with a live practice terminal right in your browser.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" id="hero-start-btn" type="button">
+              Start Beginner Path
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <button class="btn btn-secondary" id="hero-lab-btn" type="button">
+              <span class="mono-inline">&gt;_</span> Open Practice Lab
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-terminal" aria-label="Example terminal session">
+          <div class="term-chrome">
+            <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="term-title">alex@linux: ~/projects</span>
+            <button class="term-copy-mini" id="hero-copy-btn" type="button" aria-label="Copy sample pipeline">Copy</button>
+          </div>
+          <pre class="term-body"><code><span class="t-prompt">alex@linux</span>:<span class="t-path">~/projects</span>$ <span class="t-cmd">grep</span> <span class="t-flag">-rn</span> <span class="t-str">"ERROR"</span> logs/ | <span class="t-cmd">head</span> <span class="t-flag">-n 3</span>
+<span class="t-out">logs/error.log:1:2026-12-25 09:12:04 ERROR DB timeout
+logs/error.log:2:2026-12-25 09:14:22 ERROR Retry failed
+logs/error.log:3:2026-12-25 09:18:55 ERROR Disk quota</span>
+<span class="t-prompt">alex@linux</span>:<span class="t-path">~/projects</span>$ <span class="t-cmd">wc</span> <span class="t-flag">-l</span> logs/error.log
+<span class="t-out">4 logs/error.log</span>
+<span class="t-prompt">alex@linux</span>:<span class="t-path">~/projects</span>$ <span class="t-cursor" aria-hidden="true">█</span></code></pre>
+        </div>
+      </div>
+
+      <!-- Progress Strip -->
+      <div class="progress-strip" id="progress-strip" aria-label="Your learning progress">
+        <div class="progress-summary">
+          <div class="progress-ring-wrap">
+            <svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+              <circle class="ring-track" cx="22" cy="22" r="18" />
+              <circle class="ring-fill" id="overall-ring" cx="22" cy="22" r="18" />
+            </svg>
+            <span class="ring-label" id="overall-pct">0%</span>
+          </div>
+          <div>
+            <div class="progress-title">Your Shell Progress</div>
+            <div class="progress-sub" id="overall-count">0 of 72 commands learned</div>
+          </div>
+        </div>
+
+        <div class="level-meters">
+          <button class="meter-chip" data-filter-level="beginner" type="button">
+            <span class="meter-head"><span class="level-dot dot-beginner"></span>Beginner <strong id="meter-beginner-text">0/24</strong></span>
+            <span class="meter-bar"><i class="fill-beginner" id="meter-beginner-bar"></i></span>
+          </button>
+          <button class="meter-chip" data-filter-level="intermediate" type="button">
+            <span class="meter-head"><span class="level-dot dot-intermediate"></span>Intermediate <strong id="meter-intermediate-text">0/24</strong></span>
+            <span class="meter-bar"><i class="fill-intermediate" id="meter-intermediate-bar"></i></span>
+          </button>
+          <button class="meter-chip" data-filter-level="advanced" type="button">
+            <span class="meter-head"><span class="level-dot dot-advanced"></span>Advanced <strong id="meter-advanced-text">0/24</strong></span>
+            <span class="meter-bar"><i class="fill-advanced" id="meter-advanced-bar"></i></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Daily Review & Streak -->
+      <div class="daily-review-card" id="daily-review-card">
+        <div class="daily-review-head">
+          <div class="daily-title-group">
+            <h3>Daily Shell Review</h3>
+            <span class="streak-pill" id="streak-pill">🔥 1-day streak</span>
+          </div>
+          <button class="text-btn" id="daily-shuffle-btn" type="button">Shuffle 3</button>
+        </div>
+        <div class="daily-chips" id="daily-chips"></div>
+      </div>
+
+      <!-- Explore Mode Switch: Command Library vs "I want to…" Task Finder -->
+      <div class="explore-mode-bar" role="tablist" aria-label="Browse mode">
+        <button class="mode-tab active" data-explore-mode="commands" role="tab" aria-selected="true" type="button">All 72 Commands</button>
+        <button class="mode-tab" data-explore-mode="tasks" role="tab" aria-selected="false" type="button">I want to…</button>
+      </div>
+
+      <!-- Task Finder Panel -->
+      <div class="task-finder-panel" id="task-finder-panel" hidden>
+        <div class="controls-bar">
+          <div class="inline-search">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="search"
+              id="task-search-input"
+              placeholder="Search by goal (e.g. port 3000, disk space, HTTPS, CRLF)…"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+            />
+            <button class="clear-input-btn" id="task-search-clear" type="button" hidden aria-label="Clear task filter">×</button>
+          </div>
+          <div class="category-pills" id="task-category-pills" aria-label="Filter tasks by category"></div>
+        </div>
+        <div class="task-grid" id="task-grid"></div>
+      </div>
+
+      <div id="commands-browse-wrap">
+      <!-- Level & Filter Controls -->
+      <div class="controls-bar" id="controls-bar">
+        <div class="level-tabs" role="tablist" aria-label="Filter by difficulty level">
+          <button class="level-tab active" role="tab" aria-selected="true" data-level="all" type="button">
+            All <span class="tab-badge" id="count-all">72</span>
+          </button>
+          <button class="level-tab" role="tab" aria-selected="false" data-level="beginner" type="button">
+            <span class="level-dot dot-beginner"></span>Beginner <span class="tab-badge" id="count-beginner">24</span>
+          </button>
+          <button class="level-tab" role="tab" aria-selected="false" data-level="intermediate" type="button">
+            <span class="level-dot dot-intermediate"></span>Intermediate <span class="tab-badge" id="count-intermediate">24</span>
+          </button>
+          <button class="level-tab" role="tab" aria-selected="false" data-level="advanced" type="button">
+            <span class="level-dot dot-advanced"></span>Advanced <span class="tab-badge" id="count-advanced">24</span>
+          </button>
+        </div>
+
+        <div class="filter-row">
+          <div class="inline-search">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="search"
+              id="explore-search-input"
+              placeholder="Filter by command, flag, or use case…"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+            />
+            <button class="clear-input-btn" id="explore-search-clear" type="button" hidden aria-label="Clear filter">×</button>
+          </div>
+
+          <div class="sort-wrap">
+            <label class="sr-only" for="sort-select">Sort commands</label>
+            <select id="sort-select" class="select-control">
+              <option value="curriculum">Order: Curriculum</option>
+              <option value="alpha">Order: A → Z</option>
+              <option value="unlearned">Order: Unlearned First</option>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+
+        <div class="category-pills" id="category-pills" aria-label="Filter by category"></div>
+      </div>
+
+      <!-- Result Meta -->
+      <div class="result-meta">
+        <span id="results-summary">Showing 72 commands</span>
+        <button class="text-btn" id="reset-filters-btn" type="button" hidden>Reset filters</button>
+      </div>
+
+      <!-- Command Grid -->
+      <div class="command-grid" id="command-grid"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="explore-empty" hidden>
+        <div class="empty-icon" aria-hidden="true">$_</div>
+        <h3>No commands matched your filter</h3>
+        <p>Try searching for a different keyword, flag (like <code>-r</code> or <code>chmod</code>), or clear your filters.</p>
+        <button class="btn btn-secondary" id="empty-reset-btn" type="button">Show all commands</button>
+      </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: LEARNING PATHS ==================== -->
+    <section class="view" id="view-paths" data-view-panel="paths" aria-label="Guided learning paths and shell fundamentals">
+      <div class="section-header">
+        <span class="eyebrow-tag">Structured Curriculum</span>
+        <h2>Guided Learning Paths &amp; Shell Essentials</h2>
+        <p>Follow a step-by-step track from your first directory listing to production debugging, then keep core shell references close at hand.</p>
+      </div>
+
+      <!-- Guided Tracks -->
+      <div class="tracks-grid" id="tracks-container"></div>
+
+      <!-- Interactive Permission Calculator -->
+      <div class="tool-card" id="chmod-calculator">
+        <div class="tool-card-head">
+          <div>
+            <span class="eyebrow-tag">Interactive Tool</span>
+            <h3>Unix Permission Calculator (<code>chmod</code>)</h3>
+            <p>Toggle permissions below to compute both octal and symbolic notation in real time.</p>
+          </div>
+          <div class="chmod-presets" aria-label="Common permission presets">
+            <button class="chip-btn" data-preset="644" type="button">644 File</button>
+            <button class="chip-btn" data-preset="755" type="button">755 Script/Dir</button>
+            <button class="chip-btn" data-preset="600" type="button">600 Private</button>
+            <button class="chip-btn" data-preset="777" type="button">777 All (Risky)</button>
+          </div>
+        </div>
+
+        <div class="chmod-body">
+          <div class="chmod-matrix" role="group" aria-label="Permission bits">
+            <div class="chmod-row chmod-header">
+              <span>Role</span>
+              <span>Read (4)</span>
+              <span>Write (2)</span>
+              <span>Execute (1)</span>
+              <span>Digit</span>
+            </div>
+            <div class="chmod-row" data-role="owner">
+              <span class="role-label">Owner <code>u</code></span>
+              <label class="perm-check"><input type="checkbox" data-role="owner" data-bit="4" checked /><span>r</span></label>
+              <label class="perm-check"><input type="checkbox" data-role="owner" data-bit="2" checked /><span>w</span></label>
+              <label class="perm-check"><input type="checkbox" data-role="owner" data-bit="1" checked /><span>x</span></label>
+              <span class="digit-out" id="perm-owner-digit">7</span>
+            </div>
+            <div class="chmod-row" data-role="group">
+              <span class="role-label">Group <code>g</code></span>
+              <label class="perm-check"><input type="checkbox" data-role="group" data-bit="4" checked /><span>r</span></label>
+              <label class="perm-check"><input type="checkbox" data-role="group" data-bit="2" /><span>w</span></label>
+              <label class="perm-check"><input type="checkbox" data-role="group" data-bit="1" checked /><span>x</span></label>
+              <span class="digit-out" id="perm-group-digit">5</span>
+            </div>
+            <div class="chmod-row" data-role="others">
+              <span class="role-label">Others <code>o</code></span>
+              <label class="perm-check"><input type="checkbox" data-role="others" data-bit="4" checked /><span>r</span></label>
+              <label class="perm-check"><input type="checkbox" data-role="others" data-bit="2" /><span>w</span></label>
+              <label class="perm-check"><input type="checkbox" data-role="others" data-bit="1" checked /><span>x</span></label>
+              <span class="digit-out" id="perm-others-digit">5</span>
+            </div>
+          </div>
+
+          <div class="chmod-output">
+            <div class="chmod-readout">
+              <div>
+                <span class="readout-label">Octal</span>
+                <code class="readout-big" id="chmod-octal">755</code>
+              </div>
+              <div>
+                <span class="readout-label">Symbolic</span>
+                <code class="readout-big" id="chmod-symbolic">rwxr-xr-x</code>
+              </div>
+            </div>
+            <div class="chmod-cmd-bar">
+              <code id="chmod-command">chmod 755 script.sh</code>
+              <button class="copy-btn" id="chmod-copy-btn" type="button">Copy</button>
+            </div>
+            <p class="chmod-explain" id="chmod-explain"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Cron Expression Builder -->
+      <div class="tool-card" id="cron-builder">
+        <div class="tool-card-head">
+          <div>
+            <span class="eyebrow-tag">Interactive Tool</span>
+            <h3>Cron Schedule Builder (<code>crontab</code>)</h3>
+            <p>Edit the 5 time fields to see a plain-English description and the next 5 scheduled run times.</p>
+          </div>
+          <div class="chmod-presets" aria-label="Common cron presets">
+            <button class="chip-btn" data-cron-preset="*/5 * * * *" type="button">Every 5m</button>
+            <button class="chip-btn" data-cron-preset="30 2 * * *" type="button">Daily 02:30</button>
+            <button class="chip-btn" data-cron-preset="0 9 * * 1-5" type="button">Weekdays 9am</button>
+            <button class="chip-btn" data-cron-preset="0 0 * * 0" type="button">Weekly Sun</button>
+            <button class="chip-btn" data-cron-preset="0 0 1 * *" type="button">Monthly 1st</button>
+          </div>
+        </div>
+        <div class="cron-fields">
+          <div class="cron-field"><label for="cron-min">Minute (0–59)</label><input id="cron-min" value="30" /></div>
+          <div class="cron-field"><label for="cron-hour">Hour (0–23)</label><input id="cron-hour" value="2" /></div>
+          <div class="cron-field"><label for="cron-dom">Day (1–31)</label><input id="cron-dom" value="*" /></div>
+          <div class="cron-field"><label for="cron-mon">Month (1–12)</label><input id="cron-mon" value="*" /></div>
+          <div class="cron-field"><label for="cron-dow">Weekday (0–7)</label><input id="cron-dow" value="*" /></div>
+        </div>
+        <div class="chmod-output">
+          <div class="chmod-cmd-bar">
+            <code id="cron-command">30 2 * * * /usr/local/bin/backup.sh</code>
+            <button class="copy-btn" id="cron-copy-btn" type="button">Copy</button>
+          </div>
+          <p class="chmod-explain" id="cron-explain">At 02:30.</p>
+          <ul class="cron-runs" id="cron-runs"></ul>
+        </div>
+      </div>
+
+      <!-- Interactive Regex / grep Tester -->
+      <div class="tool-card" id="regex-tester">
+        <div class="tool-card-head">
+          <div>
+            <span class="eyebrow-tag">Interactive Tool</span>
+            <h3>Live Regex &amp; <code>grep</code> Tester</h3>
+            <p>Test patterns against real sample logs (or paste your own lines) and copy the exact <code>grep</code> command.</p>
+          </div>
+          <span class="badge-subtle" id="regex-match-count">0 matches</span>
+        </div>
+        <div class="regex-toolbar">
+          <input class="regex-input" id="regex-pattern-input" value="ERROR|WARN" placeholder="Enter regex pattern (e.g. ERROR|WARN)" autocomplete="off" spellcheck="false" />
+          <div class="regex-flags">
+            <label class="regex-flag-chip"><input type="checkbox" id="regex-flag-i" checked /><span>-i</span></label>
+            <label class="regex-flag-chip"><input type="checkbox" id="regex-flag-v" /><span>-v</span></label>
+            <label class="regex-flag-chip"><input type="checkbox" id="regex-flag-w" /><span>-w</span></label>
+          </div>
+        </div>
+        <textarea class="regex-sample-input" id="regex-sample-input" aria-label="Sample log text">2026-12-25 09:01:00 INFO Server started on :8080
+2026-12-25 09:05:12 INFO GET /index.html 200
+2026-12-25 09:08:44 WARN Slow query 420ms
+2026-12-25 09:12:04 ERROR DB timeout on pool-1
+2026-12-25 09:14:22 error Retry failed (exit 1)
+2026-12-25 09:18:55 INFO Health check OK</textarea>
+        <div class="regex-output" id="regex-output"></div>
+        <div class="chmod-cmd-bar" style="margin-top:10px;">
+          <code id="regex-grep-cmd">grep -Ei "ERROR|WARN" app.log</code>
+          <button class="copy-btn" id="regex-copy-btn" type="button">Copy</button>
+        </div>
+      </div>
+
+      <!-- Shell Concepts Reference -->
+      <div class="section-header sub-header">
+        <span class="eyebrow-tag">Core Concepts</span>
+        <h3>Essential Shell Syntax &amp; System Maps</h3>
+      </div>
+      <div class="concepts-tabs" id="concepts-tabs" role="tablist" aria-label="Core shell references">
+        <button class="concept-tab active" data-concept="redirection" role="tab" aria-selected="true" type="button">Streams &amp; Pipes</button>
+        <button class="concept-tab" data-concept="quoting" role="tab" aria-selected="false" type="button">Quoting &amp; Expansion</button>
+        <button class="concept-tab" data-concept="shortcuts" role="tab" aria-selected="false" type="button">Keyboard Shortcuts</button>
+        <button class="concept-tab" data-concept="fhs" role="tab" aria-selected="false" type="button">Filesystem Map</button>
+      </div>
+      <div class="concepts-panel" id="concepts-panel"></div>
+    </section>
+
+    <!-- ==================== VIEW: MUST-HAVE APPS ==================== -->
+    <section class="view" id="view-apps" data-view-panel="apps" aria-label="Must-have Linux applications and install commands">
+      <div class="section-header">
+        <span class="eyebrow-tag">Starter Toolkit</span>
+        <h2>Must-Have Linux Applications</h2>
+        <p>Upgrade your terminal and desktop with 30 essential tools developers and sysadmins install first. Pick your package manager (including Homebrew &amp; Flatpak GUI apps) or export a ready-to-run <code>setup.sh</code> script.</p>
+      </div>
+
+      <!-- Distro Selector -->
+      <div class="distro-bar" role="group" aria-label="Select Linux distribution package manager">
+        <span class="distro-bar-label">Package Manager:</span>
+        <div class="distro-tabs" id="distro-tabs"></div>
+      </div>
+
+      <!-- Apps Filter Row -->
+      <div class="controls-bar">
+        <div class="filter-row">
+          <div class="inline-search">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="search"
+              id="apps-search-input"
+              placeholder="Filter apps (e.g. ripgrep, docker, monitor)…"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+            />
+            <button class="clear-input-btn" id="apps-search-clear" type="button" hidden aria-label="Clear app filter">×</button>
+          </div>
+          <button class="btn btn-secondary btn-sm apps-select-all-btn" id="apps-starter-btn" type="button">
+            Select Essentials
+          </button>
+        </div>
+
+        <div class="category-pills" id="apps-category-pills" aria-label="Filter apps by category"></div>
+      </div>
+
+      <!-- Batch Bundle Installer Bar -->
+      <div class="bundle-bar" id="bundle-bar" hidden>
+        <div class="bundle-meta">
+          <strong id="bundle-count">0 apps selected</strong>
+          <span>One command to install everything in your bundle</span>
+        </div>
+        <div class="bundle-cmd-row">
+          <code id="bundle-command"></code>
+          <div class="bundle-actions">
+            <button class="btn btn-primary btn-sm" id="bundle-copy-btn" type="button">Copy All</button>
+            <button class="btn btn-secondary btn-sm" id="bundle-download-btn" type="button">Download setup.sh</button>
+            <button class="btn btn-ghost btn-sm" id="bundle-clear-btn" type="button">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-meta">
+        <span id="apps-results-summary">Showing 24 must-have apps</span>
+      </div>
+
+      <!-- Apps Grid -->
+      <div class="apps-grid" id="apps-grid"></div>
+
+      <div class="empty-state" id="apps-empty" hidden>
+        <div class="empty-icon" aria-hidden="true">pkg</div>
+        <h3>No matching apps found</h3>
+        <p>Try another keyword or reset the category filter to browse all 24 essential tools.</p>
+        <button class="btn btn-secondary" id="apps-reset-btn" type="button">Show all apps</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: PRACTICE LAB ==================== -->
+    <section class="view" id="view-practice" data-view-panel="practice" aria-label="Interactive Linux practice terminal and quizzes">
+      <div class="section-header">
+        <span class="eyebrow-tag">Hands-On Learning</span>
+        <h2>Interactive Practice Lab</h2>
+        <p>Run real Linux commands safely in a simulated filesystem — complete with pipes, redirection, tab completion, and guided missions — or test yourself with quizzes.</p>
+      </div>
+
+      <div class="lab-switcher" role="tablist" aria-label="Practice mode">
+        <button class="lab-tab active" data-lab="terminal" role="tab" aria-selected="true" type="button">
+          <span class="mono-inline">&gt;_</span> Sandbox Terminal
+        </button>
+        <button class="lab-tab" data-lab="quiz" role="tab" aria-selected="false" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+          Quizzes (45)
+        </button>
+        <button class="lab-tab" data-lab="flashcards" role="tab" aria-selected="false" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+          Flashcards
+        </button>
+      </div>
+
+      <!-- Sandbox Terminal Panel -->
+      <div class="lab-panel active" id="lab-terminal">
+        <div class="sandbox-layout">
+          <div class="terminal-window" aria-label="Interactive Linux shell simulator">
+            <div class="term-chrome">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="term-title" id="sandbox-title">alex@linux: ~</span>
+              <div class="term-actions">
+                <button class="term-copy-mini" id="sandbox-help-btn" type="button">Help</button>
+                <button class="term-copy-mini" id="sandbox-reset-btn" type="button">Reset FS</button>
+              </div>
+            </div>
+
+            <div class="sandbox-output" id="sandbox-output" role="log" aria-live="polite"></div>
+
+            <form class="sandbox-input-row" id="sandbox-form" autocomplete="off">
+              <label for="sandbox-input" class="sandbox-prompt" id="sandbox-prompt">alex@linux:~$</label>
+              <input
+                type="text"
+                id="sandbox-input"
+                placeholder="Type a command (e.g. ls -la, help)"
+                autocomplete="off"
+                autocapitalize="none"
+                autocorrect="off"
+                spellcheck="false"
+              />
+              <button class="btn-run" type="submit" aria-label="Run command">Run</button>
+            </form>
+
+            <!-- Touch-friendly Quick Command Chips -->
+            <div class="quick-cmds" aria-label="Quick command helpers">
+              <button type="button" data-quick="ls -la">ls -la</button>
+              <button type="button" data-quick="tree">tree</button>
+              <button type="button" data-quick="pwd">pwd</button>
+              <button type="button" data-quick="cat notes.txt">cat notes.txt</button>
+              <button type="button" data-quick="grep -n ERROR logs/error.log">grep ERROR</button>
+              <button type="button" data-quick="head -n 5 data/users.csv">head users</button>
+              <button type="button" data-quick="clear">clear</button>
+            </div>
+          </div>
+
+          <aside class="challenges-panel" aria-label="Guided shell challenges">
+            <div class="challenges-head">
+              <h3>Guided Challenges</h3>
+              <span class="badge-subtle" id="challenge-score">0 / 21 done</span>
+            </div>
+            <div class="challenge-filter">
+              <button class="chip-btn active" data-ch-level="all" type="button">All</button>
+              <button class="chip-btn" data-ch-level="beginner" type="button">Beginner</button>
+              <button class="chip-btn" data-ch-level="intermediate" type="button">Intermediate</button>
+              <button class="chip-btn" data-ch-level="advanced" type="button">Advanced</button>
+            </div>
+            <div class="challenges-list" id="challenges-list"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Quiz Panel -->
+      <div class="lab-panel" id="lab-quiz">
+        <div class="quiz-shell" id="quiz-shell"></div>
+      </div>
+
+      <!-- Flashcards Panel -->
+      <div class="lab-panel" id="lab-flashcards">
+        <div class="flashcard-shell" id="flashcard-shell"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: SAVED & PROGRESS ==================== -->
+    <section class="view" id="view-saved" data-view-panel="saved" aria-label="Saved bookmarks and progress summary">
+      <div class="section-header">
+        <span class="eyebrow-tag">Personal Cheatsheet</span>
+        <h2>Saved Commands &amp; Progress</h2>
+        <p>Keep your most-used commands pinned here, track mastery across every tier, and reset your local progress anytime.</p>
+      </div>
+
+      <div class="saved-stats" id="saved-stats"></div>
+
+      <!-- Milestone Badges -->
+      <div class="saved-section-head">
+        <h3>Milestone Badges</h3>
+        <span class="badge-subtle" id="badges-earned-count">0 / 9 earned</span>
+      </div>
+      <div class="badges-grid" id="badges-grid"></div>
+
+      <!-- Export, Print & Progress Backup -->
+      <div class="export-bar">
+        <span class="export-bar-label">Cheatsheet &amp; Progress Backup</span>
+        <button class="btn btn-secondary btn-sm" id="export-md-btn" type="button">Export Markdown</button>
+        <button class="btn btn-secondary btn-sm" id="print-saved-btn" type="button">Print / PDF</button>
+        <button class="btn btn-secondary btn-sm" id="export-json-btn" type="button">Backup JSON</button>
+        <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+          Restore JSON
+          <input type="file" id="import-json-input" accept="application/json" hidden />
+        </label>
+      </div>
+
+      <div class="saved-section">
+        <div class="saved-section-head">
+          <h3>Bookmarked Commands</h3>
+          <button class="text-btn danger-text" id="reset-progress-btn" type="button">Reset all local progress</button>
+        </div>
+        <div class="command-grid" id="saved-grid"></div>
+        <div class="empty-state" id="saved-empty" hidden>
+          <div class="empty-icon" aria-hidden="true">☆</div>
+          <h3>No bookmarked commands yet</h3>
+          <p>Tap the bookmark icon on any command card or detail sheet to build your personal quick-reference cheatsheet.</p>
+          <button class="btn btn-primary" id="saved-explore-btn" type="button">Browse commands</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Linux For All</strong> · Built for learners, developers, and sysadmins. All progress is stored locally in your browser.
+      </div>
+      <div class="footer-keys">
+        <span><kbd>/</kbd> Search</span>
+        <span><kbd>←</kbd> <kbd>→</kbd> Navigate commands</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <button class="bottom-nav-btn active" data-view="explore" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      <span>Commands</span>
+    </button>
+    <button class="bottom-nav-btn" data-view="paths" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>Paths</span>
+    </button>
+    <button class="bottom-nav-btn" data-view="apps" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+      <span>Apps</span>
+    </button>
+    <button class="bottom-nav-btn" data-view="practice" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>
+      <span>Lab</span>
+    </button>
+    <button class="bottom-nav-btn" data-view="saved" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+      <span>Saved</span>
+      <span class="nav-dot-badge" id="saved-count-mobile" hidden>0</span>
+    </button>
+  </nav>
+
+  <!-- Command Detail Modal / Mobile Bottom Sheet -->
+  <div class="detail-overlay" id="detail-overlay" hidden aria-hidden="true">
+    <div class="detail-sheet" id="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detail-cmd-name">
+      <div class="sheet-drag-handle" aria-hidden="true"></div>
+      <div class="detail-topbar">
+        <div class="detail-topbar-meta" id="detail-topbar-meta"></div>
+        <div class="detail-topbar-actions">
+          <button class="icon-btn" id="detail-bookmark-btn" type="button" aria-label="Bookmark command" title="Bookmark command">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          </button>
+          <button class="icon-btn" id="detail-close-btn" type="button" aria-label="Close command details">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-scroll" id="detail-scroll"></div>
+
+      <div class="detail-footer">
+        <button class="btn btn-ghost btn-sm" id="detail-prev-btn" type="button">
+          ← <span id="detail-prev-label">Prev</span>
+        </button>
+        <button class="btn btn-primary btn-sm" id="detail-learned-btn" type="button">
+          Mark as Learned
+        </button>
+        <button class="btn btn-ghost btn-sm" id="detail-next-btn" type="button">
+          <span id="detail-next-label">Next</span> →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
