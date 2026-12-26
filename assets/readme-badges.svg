@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 42" width="980" height="42" role="img" aria-label="Project stats badges">
+  <g font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">
+    <!-- Commands -->
+    <g transform="translate(8, 6)">
+      <rect width="128" height="30" rx="8" fill="#1e293b"/>
+      <rect x="66" width="62" height="30" rx="8" fill="#10b981"/>
+      <rect x="66" width="10" height="30" fill="#10b981"/>
+      <text x="34" y="19.5" fill="#f8fafc">Commands</text>
+      <text x="97" y="19.5" fill="#041d15">72</text>
+    </g>
+    <!-- Examples -->
+    <g transform="translate(148, 6)">
+      <rect width="124" height="30" rx="8" fill="#1e293b"/>
+      <rect x="64" width="60" height="30" rx="8" fill="#0ea5e9"/>
+      <rect x="64" width="10" height="30" fill="#0ea5e9"/>
+      <text x="32" y="19.5" fill="#f8fafc">Examples</text>
+      <text x="94" y="19.5" fill="#ffffff">432</text>
+    </g>
+    <!-- Challenges -->
+    <g transform="translate(284, 6)">
+      <rect width="134" height="30" rx="8" fill="#1e293b"/>
+      <rect x="78" width="56" height="30" rx="8" fill="#f59e0b"/>
+      <rect x="78" width="10" height="30" fill="#f59e0b"/>
+      <text x="39" y="19.5" fill="#f8fafc">Challenges</text>
+      <text x="106" y="19.5" fill="#1f1402">21</text>
+    </g>
+    <!-- Quizzes -->
+    <g transform="translate(430, 6)">
+      <rect width="114" height="30" rx="8" fill="#1e293b"/>
+      <rect x="62" width="52" height="30" rx="8" fill="#8b5cf6"/>
+      <rect x="62" width="10" height="30" fill="#8b5cf6"/>
+      <text x="31" y="19.5" fill="#f8fafc">Quizzes</text>
+      <text x="88" y="19.5" fill="#ffffff">45</text>
+    </g>
+    <!-- Apps -->
+    <g transform="translate(556, 6)">
+      <rect width="136" height="30" rx="8" fill="#1e293b"/>
+      <rect x="52" width="84" height="30" rx="8" fill="#ec4899"/>
+      <rect x="52" width="10" height="30" fill="#ec4899"/>
+      <text x="26" y="19.5" fill="#f8fafc">Apps</text>
+      <text x="94" y="19.5" fill="#ffffff">30 × 7 pkg</text>
+    </g>
+    <!-- Offline PWA -->
+    <g transform="translate(704, 6)">
+      <rect width="128" height="30" rx="8" fill="#1e293b"/>
+      <rect x="58" width="70" height="30" rx="8" fill="#06b6d4"/>
+      <rect x="58" width="10" height="30" fill="#06b6d4"/>
+      <text x="29" y="19.5" fill="#f8fafc">PWA</text>
+      <text x="93" y="19.5" fill="#042228">Offline ✓</text>
+    </g>
+    <!-- Zero Deps -->
+    <g transform="translate(844, 6)">
+      <rect width="128" height="30" rx="8" fill="#1e293b"/>
+      <rect x="52" width="76" height="30" rx="8" fill="#22c55e"/>
+      <rect x="52" width="10" height="30" fill="#22c55e"/>
+      <text x="26" y="19.5" fill="#f8fafc">Deps</text>
+      <text x="90" y="19.5" fill="#052010">0 (Pure)</text>
+    </g>
+  </g>
+</svg>
