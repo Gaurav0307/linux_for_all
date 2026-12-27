@@ -1,6 +1,6 @@
 {
   "name": "Linux For All — Shell Mastery",
-  "short_name": "LinuxForAll",
+  "short_name": "Linux For All",
   "description": "Learn the Linux shell from Beginner to Advanced with 72 commands, 432 examples, interactive tools, sandbox terminal, quizzes, and must-have apps.",
   "start_url": "./index.html",
   "scope": "./",
