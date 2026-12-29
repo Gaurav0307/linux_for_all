@@ -1562,18 +1562,6 @@
 }
 
 @media (min-width: 960px) {
-  body {
-    padding-bottom: 0;
-  }
-
-  .desktop-nav {
-    display: inline-flex;
-  }
-
-  .mobile-bottom-nav {
-    display: none;
-  }
-
   .footer-inner {
     flex-direction: row;
     align-items: center;
@@ -1582,10 +1570,6 @@
 
   .footer-keys {
     display: flex;
-  }
-
-  .toast {
-    bottom: 24px;
   }
 
   .hero {
@@ -1957,31 +1941,14 @@
 }
 
 @media (min-width: 768px) {
-  body {
-    padding-bottom: 0;
-  }
-
-  /* Switch to clean top navigation on tablets (768px+) */
-  .desktop-nav {
-    display: inline-flex;
-  }
-
-  .mobile-bottom-nav {
-    display: none;
-  }
-
+  /* Keep bottom navigation visible on tablets (<= 1024px) */
   .brand-text small {
-    display: none;
-  }
-
-  .nav-tab {
-    padding: 6px 11px;
-    font-size: 13px;
+    display: block;
   }
 
   .search-trigger-label,
   .kbd-hint {
-    display: none;
+    display: inline;
   }
 
   /* Use 2-column tracks on tablets instead of huge single-column stack */
@@ -1992,6 +1959,20 @@
   /* Keep chmod stacked at 768px so headers never wrap tightly */
   .chmod-body {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1025px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  .desktop-nav {
+    display: inline-flex;
+  }
+
+  .mobile-bottom-nav {
+    display: none;
   }
 
   .toast {

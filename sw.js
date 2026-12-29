@@ -1,4 +1,4 @@
-const CACHE_NAME = 'linux-for-all-v4';
+const CACHE_NAME = 'linux-for-all-v5';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
